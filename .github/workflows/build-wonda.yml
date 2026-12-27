@@ -17,7 +17,7 @@ jobs:
           yes | sdkmanager --licenses > /dev/null || true
           sdkmanager "platforms;android-35" "build-tools;35.0.0" "ndk;27.0.12077973"
       - uses: dtolnay/rust-toolchain@stable
-        with: {targets: aarch64-linux-android}
+        with: {targets: aarch64-linux-android,armv7-linux-androideabi}
       - name: Build frontend
         working-directory: frontend
         run: npm install -g npm@11 && npm ci && npm run build:tauri
@@ -26,7 +26,7 @@ jobs:
         env:
           ANDROID_HOME: /usr/local/lib/android/sdk
           NDK_HOME: /usr/local/lib/android/sdk/ndk/27.0.12077973
-        run: ../frontend/node_modules/.bin/tauri android build --apk --debug --target aarch64
+        run: ../frontend/node_modules/.bin/tauri android build --apk --debug --target armv7
       - uses: actions/upload-artifact@v4
         with:
           name: Wonda-APK
