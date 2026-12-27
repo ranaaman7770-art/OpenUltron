@@ -139,6 +139,7 @@ export function routes(link: PhoneLink, pc: AiKeys, messages: Msg[], image: stri
     const models = (pilot && CLOUDS[p].drives) || (image ? CLOUDS[p].sees : CLOUDS[p].text);
     if (key) for (const model of models) add(CLOUDS[p].name, { base: CLOUDS[p].base, key, model }, CLOUDS[p].more);
   }
+  add('Wonda Free', { base: 'https://text.pollinations.ai/openai', key: 'free', model: 'openai-fast' });
   if (!gemma) return cloud;
   return link.gemmaFirst ? [{ name: 'Gemma' }, ...cloud] : [...cloud, { name: 'Gemma' }];
 }
