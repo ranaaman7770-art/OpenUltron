@@ -20,7 +20,7 @@ jobs:
         with: {targets: aarch64-linux-android}
       - name: Build frontend
         working-directory: frontend
-        run: npm ci && npm run build:tauri
+        run: npm install -g npm@11 && npm ci && npm run build:tauri
       - name: Build APK
         working-directory: android
         env:
